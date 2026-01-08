@@ -3,7 +3,7 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import prisma from "@/lib/db/client"; 
 import Link from "next/link";
-
+import PanelNavbar from "@/components/PanelNavbar";
 
 type DashboardPost = {
   id: number;
@@ -14,7 +14,6 @@ type DashboardPost = {
     name: string;
   };
 };
-
 
 type DashboardMessage = {
   id: number;
@@ -34,13 +33,11 @@ export default async function AdminDashboard() {
   const totalViews = await prisma.postView.count();
   const pendingComments = await prisma.comment.count({ where: { status: "PENDING" } });
 
-
   const latestPosts: DashboardPost[] = await prisma.post.findMany({
     take: 5,
     orderBy: { createdAt: "desc" },
     include: { author: { select: { name: true } } },
   });
-
 
   const recentMessages: DashboardMessage[] = await prisma.contactMessage.findMany({
     take: 3,
@@ -48,9 +45,9 @@ export default async function AdminDashboard() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex">
+    <div className="min-h-screen bg-gray-900 text-white flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-800 p-6 flex flex-col">
+      <aside className="w-full lg:w-64 bg-gray-800 p-6 flex flex-col sm:hidden lg:block">
         <div className="flex items-center gap-3 mb-10">
           <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-xl font-bold">
             A
@@ -58,35 +55,7 @@ export default async function AdminDashboard() {
           <h2 className="text-xl font-bold">Admin Panel</h2>
         </div>
 
-        <nav className="space-y-2 flex-1">
-          <Link href="/admin-panel" className="block py-3 px-4 bg-blue-600 rounded-lg font-medium">
-            Dashboard
-          </Link>
-          <Link href="/admin-panel/posts" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Posts
-          </Link>
-          <Link href="/admin-panel/posts/new" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            + New Post
-          </Link>
-          <Link href="/admin-panel/authors" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Authors
-          </Link>
-          <Link href="/admin-panel/category" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Categories
-          </Link>
-          <Link href="/admin-panel/tags" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Tags
-          </Link>
-          <Link href="/admin-panel/comments" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Comments
-          </Link>
-          <Link href="/admin-panel/contact-messages" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Contact Messages
-          </Link>
-          <Link href="/admin-panel/settings" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition mt-8">
-            Settings
-          </Link>
-        </nav>
+        <PanelNavbar page="dashboard" />
 
         {/* User Info + Logout */}
         <div className="mt-auto pt-10 border-t border-gray-700">
@@ -119,7 +88,7 @@ export default async function AdminDashboard() {
         <h1 className="text-4xl font-bold mb-8">Dashboard Overview</h1>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-10">
           <div className="bg-gray-800 rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-gray-400">Total Posts</h3>
@@ -156,7 +125,7 @@ export default async function AdminDashboard() {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Latest Posts</h2>
               <Link href="/admin-panel/posts" className="text-blue-400 hover:underline transition">
-                View All →
+                View All → 
               </Link>
             </div>
             {latestPosts.length === 0 ? (
@@ -214,7 +183,7 @@ export default async function AdminDashboard() {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Recent Messages</h2>
               <Link href="/admin-panel/contact-messages" className="text-blue-400 hover:underline transition">
-                View All →
+                View All → 
               </Link>
             </div>
             {recentMessages.length === 0 ? (

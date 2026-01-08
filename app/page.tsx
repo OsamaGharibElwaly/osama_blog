@@ -140,18 +140,16 @@ export default async function HomePage({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 flex-col">
                         <div className="flex items-center gap-4">
                           <span>{format(new Date(post.createdAt), "MMM dd, yyyy")}</span>
-                          <span>•</span>
                           <span>by {post.author.name}</span>
-                          <span>•</span>
                           <span>{post.comments.length} {post.comments.length === 1 ? "Comment" : "Comments"}</span>
                         </div>
 
                         <Link
                           href={`/posts/${post.slug}`}
-                          className="px-8 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                          className="px-8 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 text-center mt-4"
                         >
                           Read More
                         </Link>
@@ -259,12 +257,7 @@ export default async function HomePage({
               </div>
 
               {/* Login Prompt */}
-              <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-2xl p-8 text-center shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-500">
-                <p className="text-xl font-semibold">Are you admin/author?</p>
-                <Link href="/login" className="mt-4 inline-block text-lg underline hover:no-underline transition">
-                  Click here to login
-                </Link>
-              </div>
+              
             </aside>
           </div>
         </div>

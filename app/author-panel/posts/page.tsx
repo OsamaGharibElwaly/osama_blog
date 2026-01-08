@@ -1,5 +1,3 @@
-// src/app/author-panel/posts/page.tsx
-
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
@@ -45,9 +43,9 @@ export default async function AuthorPostsPage() {
   }));
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex">
+    <div className="min-h-screen bg-gray-900 text-white flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-800 p-6 flex flex-col">
+      <aside className="w-full md:w-64 bg-gray-800 p-6 flex flex-col sm:flex-row w-64 bg-gray-800 p-6 flex flex-col sm:hidden lg:block">
         <div className="flex items-center gap-3 mb-10">
           <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center text-xl font-bold">
             A
@@ -151,7 +149,7 @@ export default async function AuthorPostsPage() {
             {/* قسم إضافي تحت الجدول: تفاصيل أكثر */}
             <div className="bg-gray-800 rounded-xl p-8 shadow-lg">
               <h2 className="text-2xl font-bold mb-6">More Details About Your Posts</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {posts.map((post) => (
                   <div key={post.id} className="bg-gray-750 rounded-lg p-5 hover:bg-gray-700 transition">
                     <h3 className="text-lg font-semibold mb-2 line-clamp-2">{post.title}</h3>

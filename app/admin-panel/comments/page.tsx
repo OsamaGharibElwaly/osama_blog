@@ -3,6 +3,7 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import prisma from "@/lib/db/client"; 
 import Link from "next/link";
+import PanelNavbar from "@/components/PanelNavbar";
 
 
 type AdminComment = {
@@ -58,41 +59,7 @@ export default async function CommentsPage() {
     <div className="min-h-screen bg-gray-900 text-white flex">
       {/* Sidebar الموحد */}
       <aside className="w-64 bg-gray-800 p-6">
-        <div className="flex items-center gap-3 mb-10">
-          <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-xl font-bold">
-            A
-          </div>
-          <h2 className="text-xl font-bold">Admin Panel</h2>
-        </div>
-        <nav className="space-y-2">
-          <Link href="/admin-panel" className="block py-3 px-4 font-medium rounded-lg">
-            Dashboard
-          </Link>
-          <Link href="/admin-panel/posts" className="block py-3 px-4 hover:bg-gray-700 rounded-lg">
-            Posts
-          </Link>
-          <Link href="/admin-panel/posts/new" className="block py-3 px-4 hover:bg-gray-700 rounded-lg">
-            + New Post
-          </Link>
-          <Link href="/admin-panel/authors" className="block py-3 px-4 hover:bg-gray-700 rounded-lg">
-            Authors
-          </Link>
-          <Link href="/admin-panel/category" className="block py-3 px-4 hover:bg-gray-700 rounded-lg">
-            Categories
-          </Link>
-          <Link href="/admin-panel/tags" className="block py-3 px-4 hover:bg-gray-700 rounded-lg">
-            Tags
-          </Link>
-          <Link href="/admin-panel/comments" className="block py-3 px-4 bg-blue-600 rounded-lg">
-            Comments
-          </Link>
-          <Link href="/admin-panel/contact-message" className="block py-3 px-4 hover:bg-gray-700 rounded-lg">
-            Contact Messages
-          </Link>
-          <Link href="/admin-panel/settings" className="block py-3 px-4 hover:bg-gray-700 rounded-lg mt-8">
-            Settings
-          </Link>
-        </nav>
+        <PanelNavbar page= "comments" />
       </aside>
 
       <main className="flex-1 p-10">

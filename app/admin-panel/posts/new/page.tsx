@@ -6,6 +6,7 @@ import Link from "next/link";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import MarkdownEditor from "@/components/MarkdownEditor";
+import PanelNavbar from "@/components/PanelNavbar";
 
 
 type AdminCategory = {
@@ -121,23 +122,7 @@ export default async function NewPostPage() {
           <h2 className="text-xl font-bold">Admin Panel</h2>
         </div>
 
-        <nav className="space-y-2 flex-1">
-          <Link href="/admin-panel" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Dashboard
-          </Link>
-          <Link href="/admin-panel/posts" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Posts
-          </Link>
-          <Link href="/admin-panel/posts/new" className="block py-3 px-4 bg-blue-600 rounded-lg font-medium">
-            + New Post
-          </Link>
-          <Link href="/admin-panel/categories" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Categories
-          </Link>
-          <Link href="/admin-panel/tags" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Tags
-          </Link>
-        </nav>
+        <PanelNavbar page= "new-post" />
       </aside>
 
       {/* Main Content */}

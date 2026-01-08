@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import prisma from "@/lib/db/client"; 
 import Link from "next/link";
 import DeleteCategoryButton from "@/components/DeleteCategoryButton"; // Import the client component
+import PanelNavbar from "@/components/PanelNavbar";
 
 type AdminCategory = {
   id: number;
@@ -30,33 +31,7 @@ export default async function CategoriesPage() {
     <div className="min-h-screen bg-gray-900 text-white flex">
       {/* Sidebar */}
       <aside className="w-64 bg-gray-800 p-6">
-        <Link href="/admin-panel" className="block py-3 px-4 rounded-lg font-medium">
-            Dashboard
-          </Link>
-          <Link href="/admin-panel/posts" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Posts
-          </Link>
-          <Link href="/admin-panel/posts/new" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            + New Post
-          </Link>
-          <Link href="/admin-panel/authors" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Authors
-          </Link>
-          <Link href="/admin-panel/category" className="block py-3 px-4 hover:bg-gray-700 bg-blue-600 rounded-lg transition">
-            Categories
-          </Link>
-          <Link href="/admin-panel/tags" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Tags
-          </Link>
-          <Link href="/admin-panel/comments" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Comments
-          </Link>
-          <Link href="/admin-panel/contact-messages" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition">
-            Contact Messages
-          </Link>
-          <Link href="/admin-panel/settings" className="block py-3 px-4 hover:bg-gray-700 rounded-lg transition mt-8">
-            Settings
-          </Link>
+        <PanelNavbar page= "category" />
       </aside>
 
       <main className="flex-1 p-10">

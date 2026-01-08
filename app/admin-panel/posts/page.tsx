@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import prisma from "@/lib/db/client";
 import Link from "next/link";
 import PostActions from "@/components/PostActions";  // استيراد Client Component
+import PanelNavbar from "@/components/PanelNavbar";
 
 type AdminPost = {
   id: number;
@@ -35,7 +36,7 @@ export default async function PostsListPage() {
     <div className="min-h-screen bg-gray-900 text-white flex">
       {/* Sidebar */}
       <aside className="w-64 bg-gray-800 p-6">
-        {/* Sidebar content */}
+        <PanelNavbar page= "posts" />
       </aside>
 
       {/* Main Content */}

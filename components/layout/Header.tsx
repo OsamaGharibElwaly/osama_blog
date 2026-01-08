@@ -28,7 +28,7 @@ export default function Header() {
 
           {/* Navigation - Middle */}
           <nav className="hidden md:flex items-center space-x-8">
-            {["Home", "Category", "Authors", "Contact"].map((item) => (
+            {["Home", "Category", "Authors", "Contact", "Login"].map((item) => (
               <Link
                 key={item}
                 href={item === "Home" ? "/" : `/${item.toLowerCase()}`}

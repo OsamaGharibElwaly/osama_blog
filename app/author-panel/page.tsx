@@ -5,7 +5,6 @@ import prisma from "@/lib/db/client";
 import Link from "next/link";
 import LogoutButton from "@/components/LogoutButton";
 
-
 type AuthorPost = {
   id: number;
   title: string;
@@ -45,9 +44,9 @@ export default async function AuthorDashboard() {
   const userImage = session.user.image || "https://placehold.co/40x40";
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex">
+    <div className="min-h-screen bg-gray-900 text-white flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-800 p-6 flex flex-col">
+      <aside className="w-full md:w-64 bg-gray-800 p-6 flex flex-col sm:p-4 md:flex-col sm:flex-row">
         <div className="flex items-center gap-3 mb-10">
           <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center text-xl font-bold">
             A
@@ -98,7 +97,7 @@ export default async function AuthorDashboard() {
         <h1 className="text-3xl font-bold mb-8">Welcome back, {userName}!</h1>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-10">
           <div className="bg-gray-800 rounded-xl p-6">
             <h3 className="text-gray-400 text-sm">Total Posts</h3>
             <p className="text-4xl font-bold mt-2">{stats.totalPosts}</p>
@@ -122,7 +121,7 @@ export default async function AuthorDashboard() {
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold">Your Recent Posts</h2>
             <Link href="/author-panel/posts" className="text-blue-400 hover:underline">
-              View all →
+              View all → 
             </Link>
           </div>
 

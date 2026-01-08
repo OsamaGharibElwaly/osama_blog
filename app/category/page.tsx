@@ -198,18 +198,16 @@ export default async function CategoryPage({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
+                      <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 flex-col">
                         <div className="flex items-center gap-4">
                           <span>{format(new Date(post.createdAt), "MMM dd, yyyy")}</span>
-                          <span>•</span>
                           <span>by {post.author.name}</span>
-                          <span>•</span>
                           <span>{post.comments.length} {post.comments.length === 1 ? "Comment" : "Comments"}</span>
                         </div>
 
                         <Link
                           href={`/posts/${post.slug}`}
-                          className="px-8 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                          className="px-8 py-3 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 mt-4"
                         >
                           Read More
                         </Link>
